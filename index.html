@@ -55,6 +55,21 @@ header.hide{transform:translateY(-100%)}
 #menu{display:none;min-height:44px;padding:0 4px}
 #over{position:fixed;inset:0;z-index:39;background:var(--dk);color:var(--dki);padding:110px var(--gut) 40px;display:flex;flex-direction:column;justify-content:space-between;clip-path:inset(0 0 100% 0);transition:clip-path .8s var(--e);visibility:hidden}
 #over.open{clip-path:inset(0);visibility:visible}
+#fab{display:none}
+@media(max-width:900px){
+ #menu{border:1px solid currentColor;border-radius:99px;padding:0 16px;min-height:40px}
+ #fab{display:flex;align-items:center;gap:12px;position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:38;background:var(--dk);color:var(--dki);border:0;border-radius:99px;padding:14px 22px 14px 18px;font:500 14px var(--sans);letter-spacing:.01em;box-shadow:0 10px 30px #0004;white-space:nowrap;transition:transform .6s var(--o),opacity .4s}
+ #fab i{display:grid;gap:4px;width:16px}#fab i b{height:1.5px;background:currentColor;display:block}
+ #fab em{font:400 14px var(--sans);color:#8f8981}
+ #fab::after{content:"";position:absolute;inset:-1px;border-radius:inherit;border:1px solid var(--dk);animation:fabp 2.2s var(--o) infinite;pointer-events:none}
+ #fab.seen::after{display:none}
+ body.menu-open #fab{opacity:0;transform:translate(-50%,140%);pointer-events:none}
+ #fab-tip{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translate(-50%,8px);z-index:38;background:var(--dki);color:var(--dk);border-radius:12px;padding:10px 14px;font:400 13px/1.35 var(--sans);text-align:center;width:max-content;max-width:80vw;box-shadow:0 8px 24px #0003;opacity:0;transition:opacity .5s,transform .6s var(--o);pointer-events:none}
+ #fab-tip.on{opacity:1;transform:translate(-50%,0)}
+ #fab-tip::after{content:"";position:absolute;left:50%;bottom:-6px;width:12px;height:12px;background:inherit;transform:translateX(-50%) rotate(45deg)}
+ footer{padding-bottom:110px}
+}
+@keyframes fabp{0%{transform:scale(1);opacity:.7}100%{transform:scale(1.25,1.6);opacity:0}}
 #over a{display:flex;align-items:baseline;gap:14px;font:400 clamp(44px,12vw,72px)/1.05 var(--serif);border-bottom:1px solid #ebe6de1f;padding:6px 0}
 #over a small{font:400 12px var(--sans);color:#8f8981}
 @media(max-width:900px){#nav,.talk{display:none}#menu{display:block;margin-left:auto}header.menu-open{color:var(--dki);background:none!important;backdrop-filter:none}}
@@ -330,6 +345,7 @@ details[open] .body{animation:op .8s var(--o)}
  <a class="talk ul" href="#contact"><i class="dot"></i>Let's talk</a>
  <button id="menu" type="button" aria-expanded="false" aria-controls="over">Menu</button>
 </header>
+<button id="fab" type="button" aria-controls="over" aria-label="Open menu"><i aria-hidden="true"><b></b><b></b><b></b></i><span>Explore <em id="fab-n"></em></span></button><div id="fab-tip" role="status">Tap here for About, Experience, Work &amp; more</div>
 <div id="over" aria-label="Menu"><div id="olinks"></div><p class="sm" style="color:#8f8981">Delhi NCR, India · <span class="clock"></span> IST</p></div>
 
 <main>
@@ -856,13 +872,19 @@ const show_=()=>{let h=location.hash.slice(1)||'home',v=h,tab=h;
  window.scrollTo(0,0);hd.classList.remove('hide');pv.classList.remove('on');
  document.title=v==='home'?'Bharti Dalal portfolio':(v==='case'?cv.querySelector('h1').textContent:pages.find(p=>p[0]===tab)[1])+' — Bharti Dalal';
  requestAnimationFrame(()=>{observe($('#v-'+v));if(v==='creative'){anSize();anScroll()}})};
-const closeMenu=()=>{over.classList.remove('open');hd.classList.remove('menu-open');menu.setAttribute('aria-expanded','false');menu.textContent='Menu'};
+const closeMenu=()=>{over.classList.remove('open');hd.classList.remove('menu-open');document.body.classList.remove('menu-open');menu.setAttribute('aria-expanded','false');menu.textContent='Menu'};
 let first=true;
 const route=()=>{closeMenu();
  if(first||rm){show_();if(first){first=false;if(rm){veil.classList.add('gone')}else{setTimeout(()=>{veil.classList.remove('boot');veil.classList.add('lift')},650)}}return}
  veil.className='cover';setTimeout(()=>{show_();veil.className='lift'},560)};
 addEventListener('hashchange',route);
-menu.onclick=()=>{const o=!over.classList.contains('open');over.classList.toggle('open',o);hd.classList.toggle('menu-open',o);menu.setAttribute('aria-expanded',o);menu.textContent=o?'Close':'Menu'};
+menu.onclick=()=>{const o=!over.classList.contains('open');over.classList.toggle('open',o);hd.classList.toggle('menu-open',o);document.body.classList.toggle('menu-open',o);if(o)fabSeen();menu.setAttribute('aria-expanded',o);menu.textContent=o?'Close':'Menu'};
+const fab=$('#fab'),tip=$('#fab-tip');let seen=false;try{seen=localStorage.getItem('bd-menu')==='1'}catch(e){}
+const fabSeen=()=>{fab.classList.add('seen');tip.classList.remove('on');try{localStorage.setItem('bd-menu','1')}catch(e){}};
+if(seen)fab.classList.add('seen');else{setTimeout(()=>{if(!fab.classList.contains('seen'))tip.classList.add('on')},3500);setTimeout(()=>tip.classList.remove('on'),11000)}
+fab.onclick=()=>menu.onclick();
+const fabName=()=>{const v=(location.hash.slice(1)||'home');const pg=pages.find(p=>p[0]===v);$('#fab-n').textContent='· '+(pg?pg[1]:'Project')};
+addEventListener('hashchange',fabName);fabName();
 $('#top').onclick=()=>window.scrollTo({top:0,behavior:rm?'auto':'smooth'});
 
 /* header hide on scroll down */
