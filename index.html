@@ -45,7 +45,8 @@ header.hide{transform:translateY(-100%)}
 .logo{font-weight:500;white-space:nowrap}
 .logo span{color:var(--mute);font-weight:400}
 #nav{display:flex;gap:0;margin-inline:auto}
-#nav a{position:relative;padding:8px 12px;color:var(--mute);transition:color .3s}
+#nav a{position:relative;padding:8px 12px;color:var(--mute);transition:color .3s;white-space:nowrap}
+@media(max-width:1280px){#nav a{padding:8px 9px}}
 #nav a sup{font-size:9px;margin-left:2px}
 #nav a:hover,#nav a.on{color:var(--ink)}
 #nav a.on::before{content:"";position:absolute;left:3px;top:50%;width:4px;height:4px;border-radius:50%;background:var(--ink);transform:translateY(-50%)}
@@ -53,10 +54,11 @@ header.hide{transform:translateY(-100%)}
 .dot{width:7px;height:7px;border-radius:50%;background:var(--live);box-shadow:0 0 0 0 #3f8f5a66;animation:pulse 2.4s infinite}
 @keyframes pulse{70%{box-shadow:0 0 0 8px #3f8f5a00}100%{box-shadow:0 0 0 0 #3f8f5a00}}
 #menu{display:none;min-height:44px;padding:0 4px}
-#over{position:fixed;inset:0;z-index:39;background:var(--dk);color:var(--dki);padding:110px var(--gut) 40px;display:flex;flex-direction:column;justify-content:space-between;clip-path:inset(0 0 100% 0);transition:clip-path .8s var(--e);visibility:hidden}
+#over{position:fixed;inset:0;z-index:39;overflow-y:auto;background:var(--dk);color:var(--dki);padding:110px var(--gut) 40px;display:flex;flex-direction:column;justify-content:space-between;clip-path:inset(0 0 100% 0);transition:clip-path .8s var(--e);visibility:hidden}
 #over.open{clip-path:inset(0);visibility:visible}
-#fab{display:none}
-@media(max-width:900px){
+#fab,#fab-tip{display:none}
+@media(max-width:1100px){#fab-tip{display:block}
+
  #menu{border:1px solid currentColor;border-radius:99px;padding:0 16px;min-height:40px}
  #fab{display:flex;align-items:center;gap:12px;position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:38;background:var(--dk);color:var(--dki);border:0;border-radius:99px;padding:14px 22px 14px 18px;font:500 14px var(--sans);letter-spacing:.01em;box-shadow:0 10px 30px #0004;white-space:nowrap;transition:transform .6s var(--o),opacity .4s}
  #fab i{display:grid;gap:4px;width:16px}#fab i b{height:1.5px;background:currentColor;display:block}
@@ -82,9 +84,9 @@ header.hide{transform:translateY(-100%)}
 @keyframes fabl{0%,100%{transform:scaleX(1)}50%{transform:scaleX(.45)}}
 @keyframes fabn{0%,100%{transform:translateX(-50%)}20%{transform:translateX(-50%) translateY(-10px) scale(1.06)}40%{transform:translateX(-50%) rotate(-3deg)}55%{transform:translateX(-50%) rotate(3deg)}70%{transform:translateX(-50%) rotate(-1.5deg)}}
 @keyframes fabp{0%{transform:scale(1);opacity:.7}100%{transform:scale(1.25,1.6);opacity:0}}
-#over a{display:flex;align-items:baseline;gap:14px;font:400 clamp(44px,12vw,72px)/1.05 var(--serif);border-bottom:1px solid #ebe6de1f;padding:6px 0}
+#over a{display:flex;align-items:baseline;gap:14px;font:400 clamp(30px,9.4vw,64px)/1.08 var(--serif);white-space:nowrap;border-bottom:1px solid #ebe6de1f;padding:6px 0}
 #over a small{font:400 12px var(--sans);color:#8f8981}
-@media(max-width:900px){#nav,.talk{display:none}#menu{display:block;margin-left:auto}header.menu-open{color:var(--dki);background:none!important;backdrop-filter:none}}
+@media(max-width:1100px){#nav,.talk{display:none}#menu{display:block;margin-left:auto}header.menu-open{color:var(--dki);background:none!important;backdrop-filter:none}}
 
 /* veil & cursor */
 #veil{position:fixed;inset:0;z-index:60;background:var(--dk);color:var(--dki);display:grid;place-items:center;transform-origin:bottom;pointer-events:none}
@@ -357,7 +359,7 @@ details[open] .body{animation:op .8s var(--o)}
  <a class="talk ul" href="#contact"><i class="dot"></i>Let's talk</a>
  <button id="menu" type="button" aria-expanded="false" aria-controls="over">Menu</button>
 </header>
-<button id="fab" type="button" aria-controls="over" aria-label="Open menu"><i aria-hidden="true"><b></b><b></b><b></b></i><span>Explore <em id="fab-n"></em></span></button><div id="fab-tip" role="status">Tap here for About, Experience, Work &amp; more</div>
+<button id="fab" type="button" aria-controls="over" aria-label="Open menu"><i aria-hidden="true"><b></b><b></b><b></b></i><span>Explore <em id="fab-n"></em></span></button><div id="fab-tip" role="status">Tap here for About Me, Brand Projects &amp; more</div>
 <div id="over" aria-label="Menu"><div id="olinks"></div><p class="sm" style="color:#8f8981">Delhi NCR, India · <span class="clock"></span> IST</p></div>
 
 <main>
@@ -396,7 +398,7 @@ details[open] .body{animation:op .8s var(--o)}
  </section>
 
  <section class="wrap sec" style="padding-top:0">
-  <div class="g sh"><p class="lab" style="grid-column:1/4">(Selected work)</p><h2 class="big" style="grid-column:4/11" data-split>Hotels I've <em>helped grow</em></h2><a class="ul sm" style="grid-column:11/13;justify-self:end;color:var(--ink)" href="#work">All projects ↗</a></div>
+  <div class="g sh"><p class="lab" style="grid-column:1/4">(Selected work)</p><h2 class="big" style="grid-column:4/11" data-split>Hotels I've <em>helped grow</em></h2><a class="ul sm" style="grid-column:11/13;justify-self:end;color:var(--ink)" href="#work">All brand projects ↗</a></div>
   <div class="g feat" id="feat"></div>
  </section>
 
@@ -442,7 +444,7 @@ details[open] .body{animation:op .8s var(--o)}
     <li>Brought Nestlé and Philips on board as key partners.</li>
     <li>Coordinated ComTalks, a youth influencers' conclave, with Monster Energy as energy partner.</li>
     <li>Worked on Com Kabaddi, Ad Mad and brand competitions, and organised seminars with faculty.</li>
-   </ul><a class="ul sm" style="display:inline-block;margin-top:20px;color:var(--ink)" href="#experience">All the festival posters, on the Experience page ↗</a></div>
+   </ul><a class="ul sm" style="display:inline-block;margin-top:20px;color:var(--ink)" href="#experience">All the festival posters, on the My Experience page ↗</a></div>
   </div>
   <div class="g" style="margin-top:clamp(56px,7vw,104px);row-gap:28px">
    <figure class="ph rv" style="grid-column:1/8;aspect-ratio:1179/733" data-k="about-4" data-c="The Commerce Society team|Dyal Singh College" data-g="#c4c1b8,#6f6c64"></figure>
@@ -468,7 +470,7 @@ details[open] .body{animation:op .8s var(--o)}
 <!-- EXPERIENCE -->
 <div class="view" id="v-experience">
  <section class="wrap sec">
-  <div class="g sh"><p class="lab" style="grid-column:1/4">(Experience)<br>2014 — Present</p><div style="grid-column:4/13"><h1 class="big" data-split>My <em>journey</em></h1><p class="sm rv" style="max-width:52ch;margin-top:24px">Nearly five years of professional marketing and communications, built on marketing, event and community work since 2014. Select a role to read more.</p></div></div>
+  <div class="g sh"><p class="lab" style="grid-column:1/4">(My experience)<br>2014 — Present</p><div style="grid-column:4/13"><h1 class="big" data-split>My <em>journey</em></h1><p class="sm rv" style="max-width:52ch;margin-top:24px">Nearly five years of professional marketing and communications, built on marketing, event and community work since 2014. Select a role to read more.</p></div></div>
   <div class="rows" id="roles"></div>
   <div class="g sh" style="margin-top:clamp(64px,8vw,120px);margin-bottom:clamp(28px,4vw,48px)"><p class="lab" style="grid-column:1/4">(In the field)<br>Robin Hood Army</p><p class="lede rv" style="grid-column:4/12">Food drives with a volunteer movement that serves the hungry, from loading the supplies to serving families on the ground.</p></div>
   <div class="g" style="row-gap:28px">
@@ -508,7 +510,7 @@ details[open] .body{animation:op .8s var(--o)}
 <!-- WORK -->
 <div class="view" id="v-work">
  <section class="wrap sec">
-  <div class="g sh"><p class="lab" style="grid-column:1/4">(Hospitality portfolio)</p><h1 class="big" style="grid-column:4/13" data-split>Selected <em>projects</em></h1></div>
+  <div class="g sh"><p class="lab" style="grid-column:1/4">(Brand projects)<br>Hospitality portfolio</p><h1 class="big" style="grid-column:4/13" data-split>Selected <em>projects</em></h1></div>
   <div class="g" style="align-items:center;margin-bottom:32px;row-gap:12px">
    <div class="filters" id="filters" style="grid-column:1/10" role="group" aria-label="Filter projects"></div>
    <div class="toggle" style="grid-column:10/13"><button type="button" id="tIdx" class="on">Index</button><button type="button" id="tGrid">Grid</button></div>
@@ -524,7 +526,7 @@ details[open] .body{animation:op .8s var(--o)}
 <!-- CREATIVE -->
 <div class="view" id="v-creative">
  <section class="wrap sec" style="padding-bottom:48px">
-  <div class="g sh" style="margin-bottom:0"><p class="lab" style="grid-column:1/4">(Creative direction)</p><h1 class="big" style="grid-column:4/11" data-split>Behind <em>the lens</em></h1><div class="gnav" style="grid-column:11/13"><button type="button" id="gp">← Prev</button><button type="button" id="gn">Next →</button></div></div>
+  <div class="g sh" style="margin-bottom:0"><p class="lab" style="grid-column:1/4">(Shoots &amp; campaigns)<br>Creative direction</p><h1 class="big" style="grid-column:4/11" data-split>Behind <em>the lens</em></h1><div class="gnav" style="grid-column:11/13"><button type="button" id="gp">← Prev</button><button type="button" id="gn">Next →</button></div></div>
  </section>
  <div class="gal" id="gal" tabindex="0" aria-label="Photoshoot gallery"></div>
  <section class="an" id="ananta" aria-label="Ananta Hotels and Resorts">
@@ -607,7 +609,7 @@ details[open] .body{animation:op .8s var(--o)}
 <!-- CONTACT -->
 <div class="view" id="v-contact">
  <section class="wrap sec" style="padding-bottom:clamp(56px,8vw,120px)">
-  <div class="g"><p class="lab" style="grid-column:1/4">(Contact)</p><p class="lede rv" style="grid-column:4/11">Let's build brands that people remember, and businesses that grow. Open to conversations around hospitality marketing, brand strategy, creative leadership and integrated growth.</p></div>
+  <div class="g"><p class="lab" style="grid-column:1/4">(Contact me)</p><p class="lede rv" style="grid-column:4/11">Let's build brands that people remember, and businesses that grow. Open to conversations around hospitality marketing, brand strategy, creative leadership and integrated growth.</p></div>
   <h1 class="chuge" data-split>Let's <em>talk.</em></h1>
   <div id="crows"></div>
  </section>
@@ -764,7 +766,7 @@ const found=[
 
 
 /* ---------- pages ---------- */
-const pages=[["home","Home"],["about","About"],["experience","Experience"],["work","Work"],["creative","Creative"],["education","Education"],["contact","Contact"]];
+const pages=[["home","Home"],["about","About Me"],["experience","My Experience"],["work","Brand Projects"],["creative","Shoots & Campaigns"],["education","Education"],["contact","Contact Me"]];
 $('#nav').innerHTML=pages.map(p=>`<a href="#${p[0]}" data-v="${p[0]}">${p[1]}${p[0]==='work'?'<sup>'+cases.length+'</sup>':''}</a>`).join('');
 $('#olinks').innerHTML=pages.map((p,i)=>`<a href="#${p[0]}" data-v="${p[0]}"><small>0${i+1}</small>${p[1]}</a>`).join('');
 $('#fpages').innerHTML=pages.map(p=>`<a href="#${p[0]}">${p[1]}</a>`).join('');
@@ -819,7 +821,7 @@ $('#crows').innerHTML=[["Email","bhartidalal0815@gmail.com","mailto:bhartidalal0
 const cv=$('#v-case');
 const renderCase=id=>{const k=cases.findIndex(c=>c.id===id);if(k<0)return false;const c=cases[k],nx=cases[(k+1)%cases.length],P=PICS[c.id],H=P?(P.some(t=>t[4])?P.filter(t=>t[4]).length:Math.min(3,P.length)):0;
  cv.innerHTML=`<section class="wrap sec" style="padding-bottom:0">
-  <div class="g"><a class="sm ul" style="grid-column:1/4;color:var(--ink);justify-self:start" href="#work">← All projects</a><span class="sm" style="grid-column:10/13;justify-self:end">${String(k+1).padStart(2,'0')} / ${String(cases.length).padStart(2,'0')}</span></div>
+  <div class="g"><a class="sm ul" style="grid-column:1/4;color:var(--ink);justify-self:start" href="#work">← All brand projects</a><span class="sm" style="grid-column:10/13;justify-self:end">${String(k+1).padStart(2,'0')} / ${String(cases.length).padStart(2,'0')}</span></div>
   <h1 class="ctitle" data-split>${c.n.replace(/^(\S+)\s(.+)$/,'$1 <em>$2</em>')}</h1>
   <div class="g cmeta">
    <div class="rv" style="grid-column:1/4"><span class="lab">Location</span>${c.p}</div>
@@ -899,7 +901,7 @@ const fabEm=$('#fab-n'),curV=()=>{const v=location.hash.slice(1)||'home';return 
 const say=t=>{if(fabEm.textContent===t)return;fabEm.className='up';setTimeout(()=>{fabEm.textContent=t;fabEm.className='dn';fabEm.offsetWidth;fabEm.className=''},250)};
 const label=()=>{const pg=pages.find(p=>p[0]===curV());return '· '+(location.hash.startsWith('#case-')?'Project':pg?pg[1]:'Home')};
 let ri=0,atEnd=false;const fabTick=()=>{if(over.classList.contains('open')||atEnd)return;if(fab.classList.contains('seen')){say(label());return}
- const l=pages.filter(p=>p[0]!==curV());const p=l[ri++%l.length];say('· '+(p[0]==='work'?'Work ('+cases.length+')':p[1]))};
+ const l=pages.filter(p=>p[0]!==curV());const p=l[ri++%l.length];say('· '+(p[0]==='work'?p[1]+' ('+cases.length+')':p[1]))};
 setInterval(fabTick,2400);
 const nudge=()=>{fab.classList.remove('nudge');fab.offsetWidth;fab.classList.add('nudge')};
 addEventListener('scroll',()=>{const e=innerHeight+scrollY>document.documentElement.scrollHeight-innerHeight*.6;if(e!==atEnd){atEnd=e;fab.classList.toggle('end',e);if(e){say('· See all '+pages.length+' pages');nudge()}else fabTick()}},{passive:true});
